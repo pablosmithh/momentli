@@ -1,490 +1,162 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Momentli · Aus euren Fotos wird ein Film</title>
-<meta name="description" content="Lade 10 bis 20 Fotos hoch, schreib ein paar Worte, und Momentli macht daraus einen Film mit Musik und Gefühl. Für Geburtstage, Hochzeiten, Weihnachten. Vorschau gratis.">
+<title>Momentli · A card that opens into a film</title>
+<meta name="description" content="Upload your photos, choose who it's for and the language. Momentli turns them into a short film with music, captions and a warm AI voice. Birthdays, anniversaries, weddings, Christmas. Free preview.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="kinora-nivel" content="vitrine">
 <meta name="theme-color" content="#120c0b">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Momentli · Aus euren Fotos wird ein Film">
-<meta property="og:description" content="Fotos hochladen, ein paar Worte schreiben und sofort die Vorschau sehen. Für Geburtstage, Hochzeiten und Weihnachten.">
-<meta property="og:url" content="https://pablosmithh.github.io/momentli/">
-<meta property="og:image" content="https://pablosmithh.github.io/momentli/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120c0b'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23f4c27a' stroke-width='5'/%3E%3Cpath d='M29 26l9 6-9 6z' fill='%23f4c27a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kit/kit.css">
-<style>
-@font-face{font-family:"Instrument Serif";font-weight:400;src:url(fontes/InstrumentSerif-400.woff2) format("woff2");font-display:block}
-@font-face{font-family:"Outfit";font-weight:400;src:url(fontes/Outfit-400.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Outfit";font-weight:600;src:url(fontes/Outfit-600.woff2) format("woff2");font-display:swap}
-:root{--nacht:#120c0b;--glut:#1c1311;--creme:#fff4e8;--matt:#c9b8a9;--gold:#f4c27a;--rose:#ff9f8f;--linie:rgba(255,244,232,.12);
-  --s:"Instrument Serif",Georgia,serif;--b:"Outfit",system-ui,sans-serif;--g:clamp(18px,4vw,64px);--e:cubic-bezier(.23,1,.32,1)}
-*{box-sizing:border-box}
-html{background:var(--nacht);color:var(--creme);font:400 clamp(16px,1.05vw,18px)/1.6 var(--b);-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:clip}
-a{color:inherit}
-img{display:block;max-width:100%}
-[hidden]{display:none!important}
-h1,h2,h3{font-family:var(--s);font-weight:400;margin:0;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
-h1 em,h2 em{color:var(--gold)}
-p{margin:0}
-:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:10px}
-.klein{font:600 14px/1.2 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:.8em 1.6em;border-radius:999px;border:0;background:var(--gold);color:var(--nacht);font:600 16px/1 var(--b);text-decoration:none;cursor:pointer;transition:transform .16s var(--e),background-color .25s,box-shadow .3s;box-shadow:0 10px 40px -10px rgba(244,194,122,.6)}
-.bt:hover{background:#ffd497}
-.bt:active{transform:scale(.97)}
-.bt.leer{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1px rgba(255,244,232,.35)}
-.bt.leer:hover{box-shadow:inset 0 0 0 1px var(--creme)}
-.bt[disabled]{opacity:.45;cursor:not-allowed}
-.vorschau-band{background:var(--gold);color:var(--nacht);text-align:center;font:600 14px/1.3 var(--b);padding:8px var(--g)}
-
-/* Kopf */
-.kopf{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--g);background:rgba(18,12,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linie)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 30px/1 var(--s)}
-.logo svg{width:30px;height:30px}
-.logo i{font-style:italic;color:var(--gold)}
-.menu{display:flex;gap:4px}
-.menu a{display:inline-flex;align-items:center;min-height:42px;padding:0 1em;border-radius:999px;font-size:15px;text-decoration:none;color:#e6d6c6;transition:background-color .2s}
-.menu a:hover{background:rgba(255,244,232,.08)}
-.kopf .bt{min-height:46px;padding:.6em 1.2em;font-size:15px}
-
-/* HERO: das Produkt spielt selbst */
-.heroi{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,90px);align-items:center;padding:clamp(40px,8vh,90px) var(--g) clamp(60px,10vh,110px);overflow:hidden;isolation:isolate}
-.heroi .licht{position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 75% 40%,rgba(255,150,90,.28),transparent 70%),radial-gradient(35% 30% at 20% 80%,rgba(255,110,120,.16),transparent 70%);animation:atmen 9s ease-in-out infinite alternate}
-@keyframes atmen{to{transform:translate(-3%,2%) scale(1.06)}}
-.heroi h1{font-size:clamp(52px,6.6vw,118px)}
-.heroi .sub{margin-top:24px;max-width:44ch;font-size:1.12em;color:#e6d6c6}
-.heroi .knoepfe{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.vertrauen{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:15px;color:var(--matt)}
-.vertrauen li{display:flex;align-items:center;gap:8px}
-.vertrauen li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.telefon{position:relative;justify-self:center;width:min(360px,78vw);aspect-ratio:9/19;border-radius:52px;padding:12px;background:linear-gradient(145deg,#3a2a25,#140d0c);box-shadow:0 0 0 1px rgba(255,244,232,.1),0 60px 120px -40px rgba(255,140,90,.45),inset 0 0 0 2px rgba(255,255,255,.04);transform:rotate(3deg);transition:transform .8s var(--e)}
-.telefon:hover{transform:rotate(0) scale(1.02)}
-.telefon .glas{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#000}
-.telefon canvas{width:100%;height:100%;display:block;object-fit:cover}
-.telefon .insel{position:absolute;top:10px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000;z-index:2}
-.ton{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(18,12,11,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--creme);font:600 14px/1 var(--b);cursor:pointer;white-space:nowrap}
-.beispiel-hinweis{position:absolute;right:-6px;top:-14px;transform:rotate(6deg);background:var(--creme);color:var(--nacht);font:600 14px/1 var(--b);padding:8px 12px;border-radius:12px;z-index:4}
-
-/* Problem */
-.problem{padding:clamp(90px,15vh,170px) var(--g);text-align:center}
-.problem h2{font-size:clamp(44px,5.6vw,96px);max-width:16ch;margin:18px auto 0}
-.problem p{max-width:56ch;margin:28px auto 0;font-size:1.12em;color:#e6d6c6}
-.filmstreifen{display:flex;gap:14px;margin-top:clamp(50px,8vh,80px);justify-content:center;perspective:1200px}
-.filmstreifen figure{margin:0;width:clamp(120px,14vw,200px);aspect-ratio:3/4.4;border-radius:16px;overflow:hidden;transform:rotate(var(--r)) translateY(var(--y));box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:transform .6s var(--e)}
-.filmstreifen figure:hover{transform:rotate(0) translateY(-12px) scale(1.04)}
-.filmstreifen img{width:100%;height:100%;object-fit:cover}
-
-/* Schritte */
-.schritte{padding:0 var(--g) clamp(90px,15vh,170px)}
-.schritte ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px);counter-reset:s}
-.schritte li{counter-increment:s;padding:30px;border-radius:28px;background:linear-gradient(180deg,rgba(255,244,232,.06),rgba(255,244,232,.02));box-shadow:inset 0 0 0 1px var(--linie)}
-.schritte li::before{content:counter(s);display:block;font:italic 400 64px/1 var(--s);color:var(--gold);margin-bottom:18px}
-.schritte b{display:block;font:400 32px/1.1 var(--s);margin-bottom:10px}
-.schritte p{color:var(--matt)}
-
-/* STUDIO */
-.studio{padding:clamp(80px,13vh,150px) var(--g);background:linear-gradient(180deg,var(--nacht),var(--glut) 30%,var(--glut) 70%,var(--nacht))}
-.studio .kopfzeile{text-align:center;max-width:820px;margin:0 auto}
-.studio h2{font-size:clamp(46px,5.6vw,96px);margin-top:16px}
-.studio .kopfzeile p{margin-top:18px;color:#e6d6c6}
-.werkbank{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,60px);margin-top:clamp(40px,7vh,70px);align-items:start}
-.schrittliste{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
-.schrittliste button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,244,232,.06);color:var(--matt);font:600 14px/1 var(--b);cursor:pointer}
-.schrittliste button b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,244,232,.1);font-size:13px}
-.schrittliste button[aria-current="step"]{background:var(--creme);color:var(--nacht)}
-.schrittliste button[aria-current="step"] b{background:var(--gold)}
-.schrittliste button.fertig b{background:var(--gold);color:var(--nacht)}
-.feld{background:rgba(255,244,232,.04);border-radius:28px;padding:clamp(20px,3vw,34px);box-shadow:inset 0 0 0 1px var(--linie);min-height:430px}
-.feld h3{font-size:38px;margin-bottom:8px}
-.feld .hilfe{color:var(--matt);margin-bottom:22px}
-.anlaesse{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.anlaesse button{position:relative;aspect-ratio:1/1.1;border-radius:20px;border:0;overflow:hidden;cursor:pointer;padding:0;background:#000;color:#fff;text-align:left;transition:transform .2s var(--e)}
-.anlaesse button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .3s,transform .6s var(--e)}
-.anlaesse button:hover img{opacity:.9;transform:scale(1.06)}
-.anlaesse button span{position:absolute;left:14px;right:14px;bottom:12px;font:italic 400 26px/1 var(--s);text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.anlaesse button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold)}
-.anlaesse button[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--nacht);display:grid;place-items:center;font-weight:600}
-.ablage{display:grid;place-items:center;text-align:center;gap:10px;padding:30px;border-radius:22px;border:2px dashed rgba(244,194,122,.45);cursor:pointer;transition:background-color .2s,border-color .2s}
-.ablage:hover,.ablage.drueber{background:rgba(244,194,122,.08);border-color:var(--gold)}
-.ablage b{font:400 30px/1.1 var(--s)}
-.ablage span{color:var(--matt);font-size:15px}
-.ablage input{position:absolute;width:1px;height:1px;opacity:0}
-.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:18px}
-.bild{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000}
-.bild img{width:100%;height:100%;object-fit:cover}
-.bild .nr{position:absolute;left:6px;top:6px;min-width:24px;height:24px;border-radius:12px;background:rgba(18,12,11,.7);font:600 14px/24px var(--b);text-align:center;padding:0 6px}
-.bild .aktionen{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:4px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
-.bild .aktionen button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,244,232,.15);color:#fff;font:600 16px/1 var(--b);cursor:pointer}
-.zeile-bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;color:var(--matt);font-size:15px}
-.zeile-bt .bt{min-height:44px;padding:.5em 1.1em;font-size:15px}
-label.f{display:grid;gap:8px;margin-bottom:16px;font-weight:600;font-size:15px}
-label.f input{font:400 17px/1.4 var(--b);color:var(--creme);background:rgba(255,244,232,.06);border:1px solid var(--linie);border-radius:14px;padding:14px 16px;min-height:52px}
-label.f input:focus{outline:2px solid var(--gold);outline-offset:1px}
-.musikwahl{display:flex;gap:10px;flex-wrap:wrap}
-.musikwahl button{flex:1 1 160px;min-height:64px;border-radius:18px;border:0;background:rgba(255,244,232,.06);color:var(--creme);font:600 15px/1.3 var(--b);cursor:pointer;text-align:left;padding:12px 16px;box-shadow:inset 0 0 0 1px var(--linie)}
-.musikwahl button small{display:block;font-weight:400;color:var(--matt)}
-.musikwahl button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--gold);background:rgba(244,194,122,.1)}
-.weiter{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
-.vorschau-seite{position:sticky;top:96px;display:grid;justify-items:center;gap:16px}
-.vorschau-seite .telefon{transform:none;width:min(320px,74vw)}
-.leiste{display:flex;align-items:center;gap:12px;width:min(320px,74vw)}
-.leiste button{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--creme);color:var(--nacht);font-size:18px;cursor:pointer}
-.leiste .spur{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(255,244,232,.15);cursor:pointer}
-.leiste .spur i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--gold);width:0}
-.leiste output{font:600 14px/1 var(--b);color:var(--matt);min-width:76px;text-align:right}
-.herunter{font-size:15px;color:var(--matt);text-align:center;max-width:320px}
-.herunter button{background:none;border:0;color:var(--gold);font:600 15px/1.4 var(--b);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
-
-/* Bestellen */
-.bestellen .paket{display:grid;gap:12px}
-.paket label{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:20px;background:rgba(255,244,232,.05);box-shadow:inset 0 0 0 1px var(--linie);cursor:pointer}
-.paket label:has(input:checked){box-shadow:inset 0 0 0 2px var(--gold);background:rgba(244,194,122,.08)}
-.paket input[type=radio]{margin-top:6px;accent-color:#f4c27a;width:20px;height:20px}
-.paket b{display:block;font:400 28px/1.1 var(--s)}
-.paket ul{margin:8px 0 0;padding-left:18px;color:var(--matt);font-size:15px}
-.paket .preis{margin-left:auto;font:400 30px/1 var(--s);white-space:nowrap}
-.status{margin-top:16px;padding:16px;border-radius:16px;background:rgba(244,194,122,.1);color:var(--creme);font-size:15px}
-
-/* Premium */
-.premium{padding:clamp(90px,15vh,170px) var(--g)}
-.premium-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.premium h2{font-size:clamp(44px,5.4vw,92px);margin-top:16px}
-.premium ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:18px}
-.premium li{display:grid;grid-template-columns:44px 1fr;gap:14px}
-.premium li i{width:44px;height:44px;border-radius:14px;background:rgba(244,194,122,.14);display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:20px}
-.premium li b{display:block;font-size:18px}
-.premium li span{color:var(--matt)}
-.collage{position:relative;aspect-ratio:1/1}
-.collage img{position:absolute;width:52%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-.collage img:nth-child(1){left:0;top:6%;transform:rotate(-7deg)}
-.collage img:nth-child(2){right:0;top:0;transform:rotate(5deg)}
-.collage img:nth-child(3){left:24%;bottom:0;transform:rotate(-1deg);z-index:2}
-
-/* Preise */
-.preise{padding:0 var(--g) clamp(90px,15vh,170px)}
-.preise .kopfzeile{text-align:center}
-.preise h2{font-size:clamp(44px,5.4vw,92px);margin-top:16px}
-.karten{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:clamp(16px,2vw,28px);margin-top:clamp(40px,7vh,70px)}
-.karte{position:relative;padding:36px;border-radius:32px;background:rgba(255,244,232,.04);box-shadow:inset 0 0 0 1px var(--linie)}
-.karte.gold{background:linear-gradient(160deg,rgba(244,194,122,.18),rgba(255,159,143,.08));box-shadow:inset 0 0 0 1px rgba(244,194,122,.5),0 40px 100px -50px rgba(244,194,122,.6)}
-.karte .band{position:absolute;top:-14px;right:28px;background:var(--gold);color:var(--nacht);font:600 14px/1 var(--b);padding:8px 14px;border-radius:999px}
-.karte b{font:400 34px/1 var(--s)}
-.karte .betrag{margin-top:14px;font:400 64px/1 var(--s)}
-.karte .betrag small{font:400 18px/1 var(--b);color:var(--matt)}
-.karte ul{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:10px;color:#e6d6c6}
-.karte li::before{content:"✓  ";color:var(--gold)}
-.karte .bt{width:100%}
-.garantie{max-width:640px;margin:30px auto 0;text-align:center;color:var(--matt)}
-.garantie b{color:var(--creme)}
-
-/* Weihnachten */
-.weihnacht{margin:0 var(--g) clamp(90px,15vh,170px);border-radius:40px;padding:clamp(40px,6vw,80px);background:radial-gradient(80% 120% at 100% 0%,rgba(255,159,143,.25),transparent 60%),linear-gradient(135deg,#2a1714,#1c1311);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:30px;align-items:center;box-shadow:inset 0 0 0 1px var(--linie)}
-.weihnacht h2{font-size:clamp(38px,4.6vw,76px)}
-.weihnacht p{margin-top:16px;max-width:50ch;color:#e6d6c6}
-
-/* Fragen */
-.fragen{padding:0 var(--g) clamp(90px,15vh,170px);max-width:980px;margin:0 auto}
-.fragen h2{font-size:clamp(42px,5vw,84px);text-align:center;margin-bottom:40px}
-details{border-bottom:1px solid var(--linie)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 4px;font:400 26px/1.25 var(--s);min-height:64px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 30px/1 var(--b);color:var(--gold);transition:transform .3s var(--e)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 4px 22px;color:var(--matt);max-width:70ch}
-
-/* Schluss */
-.schluss{text-align:center;padding:clamp(90px,15vh,170px) var(--g) 30px;border-top:1px solid var(--linie)}
-.schluss h2{font-size:clamp(48px,7vw,130px);max-width:14ch;margin:0 auto}
-.schluss p{margin:24px auto 0;max-width:48ch;color:#e6d6c6}
-.schluss .bt{margin-top:34px}
-.fuss{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(70px,12vh,120px);padding-top:20px;border-top:1px solid var(--linie);font-size:14px;color:var(--matt);text-align:left}
-
-@media (max-width:980px){
-  .menu{display:none}
-  .heroi,.werkbank,.premium-raster{grid-template-columns:1fr}
-  .vorschau-seite{position:relative;top:0;order:-1}
-  .schritte ol{grid-template-columns:1fr}
-  .karten{grid-template-columns:1fr}
-  .weihnacht{grid-template-columns:1fr}
-  .collage{max-width:440px;margin:0 auto;width:100%}
-}
-@media (max-width:560px){.anlaesse{grid-template-columns:repeat(2,1fr)}.filmstreifen figure:nth-child(n+4){display:none}.kopf .bt{display:none}}
-@media (prefers-reduced-motion:reduce){.heroi .licht{animation:none}.telefon{transform:none}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="vorschau-band">Vorschau · Momentli startet bald. Die Film-Vorschau funktioniert schon, bezahlt wird noch nichts.</div>
+<div class="vorschau-band" data-t="band"></div>
 <header class="kopf">
-  <a class="logo" href="#" aria-label="Momentli, Startseite"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#f4c27a" stroke-width="2.6"/><path d="M12.5 10.5l7.5 4.5-7.5 4.5z" fill="#f4c27a"/></svg><span>Moment<i>li</i></span></a>
-  <nav class="menu" aria-label="Menü"><a href="#so">So geht's</a><a href="#studio">Film erstellen</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a></nav>
-  <a class="bt" href="#studio">Film erstellen</a>
+  <a class="logo" href="#" aria-label="Momentli"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#f4c27a" stroke-width="2.6"/><path d="M12.5 10.5l7.5 4.5-7.5 4.5z" fill="#f4c27a"/></svg><span>Moment<i>li</i></span></a>
+  <nav class="menu" aria-label="Menu"><a href="#ablauf" data-t="nav1"></a><a href="#studio" data-t="nav2"></a><a href="#preise" data-t="nav3"></a><a href="#fragen" data-t="nav4"></a></nav>
+  <div class="rechts">
+    <div class="sprachen" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button><button type="button" data-l="es">ES</button><button type="button" data-l="de">DE</button></div>
+    <a class="bt" href="#studio" data-t="cta"></a>
+  </div>
 </header>
 
 <main>
-<section class="heroi" aria-labelledby="h-t">
+<section class="heroi solo" aria-labelledby="h-t">
   <div class="licht" aria-hidden="true"></div>
   <div>
-    <p class="klein">Für Geburtstage · Hochzeiten · Weihnachten</p>
-    <h1 id="h-t" style="margin-top:18px">Aus euren Fotos wird ein Film, bei dem alle <em>still werden.</em></h1>
-    <p class="sub">Lade 10 bis 20 Bilder hoch und schreib ein paar Worte. Momentli macht daraus einen Film mit Musik, warmem Licht und Gefühl. Die Vorschau siehst du sofort, und sie kostet nichts.</p>
-    <div class="knoepfe"><a class="bt" href="#studio">Jetzt Film erstellen</a><button class="bt leer" type="button" id="beispielTon">▶ Beispiel mit Ton</button></div>
-    <ul class="vertrauen"><li>Vorschau gratis</li><li>Fotos bleiben auf deinem Gerät</li><li>Fertig in Minuten</li></ul>
-  </div>
-  <div class="telefon" aria-label="Beispielfilm: ein Geburtstagsfilm aus sechs Fotos">
-    <span class="beispiel-hinweis">Beispiel</span>
-    <div class="glas"><div class="insel"></div><canvas id="heroFilm"></canvas></div>
+    <p class="klein" data-t="kicker"></p>
+    <h1 id="h-t" style="margin-top:18px" data-th="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="auswahl">
+      <p data-t="wer"></p><div class="chips" id="heroWer" role="group"></div>
+      <p data-t="anlass"></p><div class="chips" id="heroAnlass" role="group"></div>
+    </div>
+    <div class="knoepfe"><button class="bt" type="button" id="los" data-t="los"></button></div>
+    <ul class="vertrauen"><li data-t="trust1"></li><li data-t="trust2"></li><li data-t="trust3"></li></ul>
   </div>
 </section>
 
 <section class="problem" aria-labelledby="p-t">
-  <p class="klein">Kennst du das?</p>
-  <h2 id="p-t">Tausende Fotos auf dem Handy. <em>Keiner schaut sie an.</em></h2>
-  <p>Die schönsten Momente verschwinden in der Galerie. Momentli holt sie zurück: als Film, den man am Fest zeigt, in den Familien-Chat schickt und nächstes Jahr wieder anschaut. Ein Geschenk, das niemand im Laden kaufen kann.</p>
-  <div class="filmstreifen" aria-hidden="true">
-    <figure style="--r:-6deg;--y:20px"><img src="img/bday.webp" alt="" loading="lazy"></figure>
-    <figure style="--r:3deg;--y:0px"><img src="img/see.webp" alt="" loading="lazy"></figure>
-    <figure style="--r:-2deg;--y:14px"><img src="img/oma.webp" alt="" loading="lazy"></figure>
-    <figure style="--r:5deg;--y:-6px"><img src="img/tanz.webp" alt="" loading="lazy"></figure>
-    <figure style="--r:-4deg;--y:18px"><img src="img/berg.webp" alt="" loading="lazy"></figure>
-  </div>
+  <p class="klein" data-t="pKicker"></p>
+  <h2 id="p-t" data-th="pH"></h2>
+  <p data-t="pP"></p>
 </section>
 
-<section class="schritte" id="so" aria-label="So geht's">
+<section class="schritte" id="ablauf" aria-label="How it works">
   <ol data-entra="filhos">
-    <li><b>Anlass wählen</b><p>Geburtstag, Hochzeit, Jahrestag, für Mama und Papa, Weihnachten oder Baby. Musik und Stimmung passen sich an.</p></li>
-    <li><b>Fotos hochladen</b><p>10 bis 20 Bilder vom Handy. Hochformat und Querformat, alles geht. Die Reihenfolge bestimmst du.</p></li>
-    <li><b>Worte schreiben</b><p>Für wen ist der Film, und was soll am Ende stehen? Ein Satz reicht, und alle haben Tränen in den Augen.</p></li>
+    <li><b data-t="s1t"></b><p data-t="s1p"></p></li>
+    <li><b data-t="s2t"></b><p data-t="s2p"></p></li>
+    <li><b data-t="s3t"></b><p data-t="s3p"></p></li>
   </ol>
 </section>
 
 <section class="studio" id="studio" aria-labelledby="st-t">
-  <div class="kopfzeile"><p class="klein">Das Studio</p><h2 id="st-t">Mach deinen Film. <em>Jetzt gleich.</em></h2><p>Alles passiert hier im Browser. Deine Fotos werden für die Vorschau nicht hochgeladen.</p></div>
+  <div class="kopfzeile"><p class="klein" data-t="stKicker"></p><h2 id="st-t" data-th="stH"></h2><p data-t="stP"></p></div>
   <div class="werkbank">
     <div>
-      <nav class="schrittliste" aria-label="Schritte">
-        <button type="button" data-schritt="0" aria-current="step"><b>1</b>Anlass</button>
-        <button type="button" data-schritt="1"><b>2</b>Fotos</button>
-        <button type="button" data-schritt="2"><b>3</b>Worte</button>
-        <button type="button" data-schritt="3"><b>4</b>Bestellen</button>
+      <nav class="schrittliste" aria-label="Steps">
+        <button type="button" data-schritt="0" aria-current="step"><b>1</b><span data-t="t1"></span></button>
+        <button type="button" data-schritt="1"><b>2</b><span data-t="t2"></span></button>
+        <button type="button" data-schritt="2"><b>3</b><span data-t="t3"></span></button>
+        <button type="button" data-schritt="3"><b>4</b><span data-t="t4"></span></button>
       </nav>
       <div class="feld" id="schritt0">
-        <h3>Wofür ist der Film?</h3><p class="hilfe">Musik, Licht und kleine Effekte passen sich dem Anlass an.</p>
-        <div class="anlaesse" id="anlaesse"></div>
-        <div class="weiter"><span></span><button class="bt" type="button" data-geh="1">Weiter zu den Fotos</button></div>
+        <h3 data-t="f0h"></h3><p class="hilfe" data-t="f0p"></p>
+        <div class="gruppe"><span data-t="wer"></span><div class="chips" id="studioWer" role="group"></div></div>
+        <div class="gruppe"><span data-t="anlass"></span><div class="chips" id="studioAnlass" role="group"></div></div>
+        <div class="gruppe"><span data-t="design"></span><div class="chips designchips" id="studioDesign" role="group"></div></div>
+        <div class="weiter"><span></span><button class="bt" type="button" data-geh="1" data-t="weiter1"></button></div>
       </div>
       <div class="feld" id="schritt1" hidden>
-        <h3>Deine Fotos</h3><p class="hilfe">10 bis 20 Bilder sind ideal. Mit den Pfeilen änderst du die Reihenfolge.</p>
-        <label class="ablage" id="ablage"><input type="file" id="dateien" accept="image/*" multiple><b>Fotos hier ablegen</b><span>oder tippen, um vom Handy auszuwählen</span></label>
+        <h3 data-t="f1h"></h3><p class="hilfe" data-t="f1p"></p>
+        <label class="ablage" id="ablage"><input type="file" id="dateien" accept="image/*" multiple><b data-t="drop"></b><span data-t="dropS"></span></label>
         <div class="raster" id="raster"></div>
-        <div class="zeile-bt"><button class="bt leer" type="button" id="beispielFotos">Beispielfotos nehmen</button><span id="fotoZahl">Noch keine Fotos</span></div>
-        <div class="weiter"><button class="bt leer" type="button" data-geh="0">Zurück</button><button class="bt" type="button" data-geh="2" id="zuWorten" disabled>Weiter zu den Worten</button></div>
+        <div class="zeile-bt"><span id="fotoZahl"></span></div>
+        <div class="weiter"><button class="bt leer" type="button" data-geh="0" data-t="zurueck"></button><button class="bt" type="button" data-geh="2" id="zuWorten" data-t="weiter2" disabled></button></div>
       </div>
       <div class="feld" id="schritt2" hidden>
-        <h3>Ein paar Worte</h3><p class="hilfe">Sie erscheinen am Anfang und am Ende des Films.</p>
-        <label class="f">Für wen ist der Film?<input id="eName" maxlength="40" placeholder="z. B. Lina"></label>
-        <label class="f">Titel<input id="eTitel" maxlength="60"></label>
-        <label class="f">Der letzte Satz<input id="eSchluss" maxlength="70"></label>
-        <p class="hilfe" style="margin:8px 0 10px">Musik</p>
-        <div class="musikwahl" id="musikwahl"><button type="button" data-musik="gefuehl" aria-pressed="true">Gefühlvoll<small>Klavier und Streicher</small></button><button type="button" data-musik="freude" aria-pressed="false">Fröhlich<small>Gitarre und Klatschen</small></button></div>
-        <div class="weiter"><button class="bt leer" type="button" data-geh="1">Zurück</button><button class="bt" type="button" data-geh="3">Weiter zur Bestellung</button></div>
+        <h3 data-t="f2h"></h3><p class="hilfe" data-t="f2p"></p>
+        <div class="gruppe"><span data-t="filmSprache"></span><div class="chips" id="filmSprache" role="group"><button type="button" data-fl="en">English</button><button type="button" data-fl="pt">Português</button><button type="button" data-fl="es">Español</button><button type="button" data-fl="de">Deutsch</button></div></div>
+        <div class="gruppe"><span data-t="stimme"></span><div class="chips" id="stimmeWahl" role="group"><button type="button" data-st="w" data-t="sw"></button><button type="button" data-st="m" data-t="sm"></button><button type="button" data-st="0" data-t="sk"></button></div></div>
+        <div class="zwei"><label class="f"><span data-t="an"></span><input id="eName" maxlength="40" placeholder="Luca"></label><label class="f"><span data-t="von"></span><input id="eVon" maxlength="40" placeholder="Anna"></label></div>
+        <label class="f"><span data-t="text"></span><textarea class="zeilen" id="eText" rows="4"></textarea></label>
+        <button class="klein-bt" type="button" id="neuText" data-t="neuText"></button>
+        <div class="gruppe" style="margin-top:12px"><span data-t="musik"></span><div class="musikwahl" id="musikwahl"><button type="button" data-musik="gefuehl" aria-pressed="true"><span data-t="m1"></span><small data-t="m1s"></small></button><button type="button" data-musik="freude" aria-pressed="false"><span data-t="m2"></span><small data-t="m2s"></small></button></div></div>
+        <div class="weiter"><button class="bt leer" type="button" data-geh="1" data-t="zurueck"></button><button class="bt" type="button" data-geh="3" data-t="weiter3"></button></div>
       </div>
       <div class="feld bestellen" id="schritt3" hidden>
-        <h3>Gefällt dir die Vorschau?</h3><p class="hilfe">Schau sie dir mit Ton an. Dann wähle, wie du deinen Film willst.</p>
+        <h3 data-t="f3h"></h3><p class="hilfe" data-t="f3p"></p>
         <div class="paket">
-          <label><input type="radio" name="paket" value="vorschau"><div><b>Vorschau</b><ul><li>Sofort, 720p, mit Schriftzug „Vorschau“</li><li>Zum Ausprobieren und Teilen</li></ul></div><span class="preis">Gratis</span></label>
-          <label><input type="radio" name="paket" value="premium" checked><div><b>Premium-Film</b><ul><li>Full HD, ohne Schriftzug</li><li>Deine Fotos werden mit KI lebendig</li><li>Von unserem Studio von Hand veredelt</li></ul></div><span class="preis">CHF 29</span></label>
+          <label><input type="radio" name="paket" value="vorschau"><div><b data-t="pv"></b><ul><li data-t="pv1"></li><li data-t="pv2"></li></ul></div><span class="preis" data-t="gratis"></span></label>
+          <label><input type="radio" name="paket" value="premium" checked><div><b data-t="pr"></b><ul><li data-t="pr1"></li><li data-t="pr2"></li><li data-t="pr3"></li><li data-t="pr4"></li></ul></div><span class="preis" data-t="preis"></span></label>
         </div>
-        <label class="f" style="margin-top:18px">Deine E-Mail für den fertigen Film<input id="eMail" type="email" autocomplete="email" placeholder="du@beispiel.ch"></label>
-        <div class="weiter"><button class="bt leer" type="button" data-geh="2">Zurück</button><button class="bt" type="button" id="bestellen">Premium-Film bestellen</button></div>
+        <label class="f" style="margin-top:18px"><span data-t="mail"></span><input id="eMail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <div class="weiter"><button class="bt leer" type="button" data-geh="2" data-t="zurueck"></button><button class="bt" type="button" id="bestellen" data-t="bestellen"></button></div>
         <p class="status" id="status" hidden></p>
       </div>
     </div>
     <div class="vorschau-seite">
-      <div class="telefon" aria-label="Vorschau deines Films"><div class="glas"><div class="insel"></div><canvas id="studioFilm"></canvas></div></div>
-      <div class="leiste"><button type="button" id="spielen" aria-label="Vorschau abspielen">▶</button><div class="spur" id="spur"><i id="spurFill"></i></div><output id="zeit">0:00</output></div>
-      <p class="herunter">Fertig? <button type="button" id="herunterladen">Vorschau als Video speichern</button><br><span id="aufnahmeText"></span></p>
+      <div class="telefon" id="studioTelefon"><div class="glas"><div class="insel"></div><div class="welle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><canvas id="studioFilm"></canvas></div></div>
+      <div class="leiste"><button type="button" id="spielen" aria-label="Play">▶</button><div class="spur" id="spur"><i id="spurFill"></i></div><output id="zeit">0:00</output></div>
+      <p class="stimm-hinweis" data-t="vorschauStimme"></p>
+      <p class="herunter"><span data-t="fertig"></span> <button type="button" id="herunterladen" data-t="speichern"></button><br><span id="aufnahmeText"></span></p>
     </div>
   </div>
 </section>
 
 <section class="premium" aria-labelledby="pr-t">
-  <div class="premium-raster">
+  <div class="premium-raster solo">
     <div>
-      <p class="klein">Premium-Film</p>
-      <h2 id="pr-t">Damit wird aus einem schönen Film <em>dein Lieblingsfilm.</em></h2>
+      <p class="klein" data-t="prKicker"></p>
+      <h2 id="pr-t" data-th="prH"></h2>
       <ul data-entra="filhos">
-        <li><i>✦</i><div><b>Fotos, die sich bewegen</b><span>Mit KI wehen Haare, flackern Kerzen, glitzert der See. Die Fotos werden zu kleinen Filmszenen.</span></div></li>
-        <li><i>✂</i><div><b>Von Hand geschnitten</b><span>Unser Studio passt Schnitt, Farbe und Musik an deine Bilder an, wie bei einem Werbefilm.</span></div></li>
-        <li><i>HD</i><div><b>Full HD ohne Schriftzug</b><span>Gestochen scharf auf dem Fernseher am Fest und im Familien-Chat.</span></div></li>
+        <li><i>🎙</i><div><b data-t="pa1"></b><span data-t="pa1s"></span></div></li>
+        <li><i>✦</i><div><b data-t="pa2"></b><span data-t="pa2s"></span></div></li>
+        <li><i>✂</i><div><b data-t="pa3"></b><span data-t="pa3s"></span></div></li>
       </ul>
     </div>
-    <div class="collage" aria-hidden="true"><img src="img/tanz.webp" alt="" loading="lazy"><img src="img/oma.webp" alt="" loading="lazy"><img src="img/see.webp" alt="" loading="lazy"></div>
   </div>
 </section>
 
 <section class="preise" id="preise" aria-labelledby="pe-t">
-  <div class="kopfzeile"><p class="klein">Preise</p><h2 id="pe-t">Erst schauen. <em>Dann entscheiden.</em></h2></div>
+  <div class="kopfzeile"><p class="klein" data-t="preisKicker"></p><h2 id="pe-t" data-th="preisH"></h2></div>
   <div class="karten">
-    <div class="karte"><b>Vorschau</b><p class="betrag">Gratis</p><ul><li>Sofort im Browser</li><li>720p mit Schriftzug „Vorschau“</li><li>Alle Anlässe und Musik</li></ul><a class="bt leer" href="#studio">Vorschau machen</a></div>
-    <div class="karte gold"><span class="band">Am beliebtesten als Geschenk</span><b>Premium-Film</b><p class="betrag">CHF 29 <small>einmalig</small></p><ul><li>Full HD ohne Schriftzug</li><li>Fotos werden mit KI lebendig</li><li>Vom Studio von Hand veredelt</li><li>Per Link, zum Teilen und Herunterladen</li></ul><a class="bt" href="#studio">Premium-Film erstellen</a></div>
+    <div class="karte"><b data-t="pv"></b><p class="betrag" data-t="gratis"></p><ul><li data-t="k1"></li><li data-t="k2"></li><li data-t="k3"></li></ul><a class="bt leer" href="#studio" data-t="k4"></a></div>
+    <div class="karte gold"><span class="band" data-t="beliebt"></span><b data-t="pr"></b><p class="betrag"><span data-t="preis"></span> <small data-t="einmal"></small></p><ul><li data-t="g1"></li><li data-t="g2"></li><li data-t="g3"></li><li data-t="g4"></li></ul><a class="bt" href="#studio" data-t="g5"></a></div>
   </div>
-  <p class="garantie"><b>Gefällt dir der Premium-Film nicht, machen wir ihn neu.</b> Und wenn er dir dann immer noch nicht gefällt, bekommst du dein Geld zurück.</p>
+  <p class="garantie" data-th="garantie"></p>
 </section>
 
 <section class="weihnacht" aria-labelledby="w-t">
-  <div><p class="klein">Weihnachten</p><h2 id="w-t" style="margin-top:14px">Das Geschenk, das nicht in der Post stecken bleibt.</h2><p>Kein Paket, keine Lieferzeit: Den Film schickst du per Link, auch am 24. Dezember noch. Und unter dem Baum schauen ihn alle zusammen an.</p></div>
-  <a class="bt" href="#studio">Weihnachtsfilm machen</a>
+  <div><p class="klein" data-t="wKicker"></p><h2 id="w-t" style="margin-top:14px" data-t="wH"></h2><p data-t="wP"></p></div>
+  <a class="bt" href="#studio" data-t="wBt" id="weihnachtBt"></a>
 </section>
 
 <section class="fragen" id="fragen" aria-labelledby="f-t">
-  <h2 id="f-t">Fragen</h2>
-  <details><summary>Werden meine Fotos irgendwo hochgeladen?</summary><p>Für die Vorschau nicht: Der Film entsteht direkt in deinem Browser, deine Fotos verlassen dein Gerät nicht. Erst wenn du einen Premium-Film bestellst, schickst du uns die Fotos, damit wir ihn veredeln können.</p></details>
-  <details><summary>Wie viele Fotos brauche ich?</summary><p>10 bis 20 sind ideal, das gibt einen Film von etwa 40 bis 70 Sekunden. Weniger gehen auch.</p></details>
-  <details><summary>In welchem Format kommt der Film?</summary><p>Im Hochformat 9:16, so wie man ihn auf dem Handy anschaut und in WhatsApp oder Instagram teilt.</p></details>
-  <details><summary>Woher kommt die Musik?</summary><p>Die Musik ist eigens für Momentli komponiert. Du darfst den Film privat teilen, ohne Ärger mit Rechten.</p></details>
-  <details><summary>Was heisst „Fotos werden mit KI lebendig“?</summary><p>Beim Premium-Film lassen wir einzelne Fotos sanft bewegen: Haare im Wind, Wellen, Kerzenlicht. Wir zeigen dir vorher, welche Fotos wir dafür nehmen.</p></details>
+  <h2 id="f-t" data-t="fragen"></h2>
+  <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
 </section>
 
 <section class="schluss" aria-labelledby="s-t">
-  <h2 id="s-t">Die Fotos hast du schon. <em>Den Film machen wir.</em></h2>
-  <p>In fünf Minuten siehst du deine Vorschau. Gratis, ohne Anmeldung.</p>
-  <a class="bt" href="#studio">Jetzt Film erstellen</a>
-  <footer class="fuss"><span>© 2026 Momentli</span><span>Impressum und Datenschutz folgen zum Start</span></footer>
+  <h2 id="s-t" data-th="endH"></h2>
+  <p data-t="endP"></p>
+  <a class="bt" href="#studio" data-t="cta"></a>
+  <footer class="fuss"><span>© 2026 Momentli</span><span data-t="fuss"></span></footer>
 </section>
 </main>
 
-<div hidden id="beispielBilder"><img src="img/bday.webp" alt=""><img src="img/see.webp" alt=""><img src="img/oma.webp" alt=""><img src="img/tanz.webp" alt=""><img src="img/berg.webp" alt=""><img src="img/baby.webp" alt=""></div>
+<div hidden id="karten"><img data-karte="bg-natal" src="karten/bg-natal.webp" alt=""><img data-karte="bg-hochzeit" src="karten/bg-hochzeit.webp" alt=""><img data-karte="bg-liebe" src="karten/bg-liebe.webp" alt=""><img data-karte="bg-fest" src="karten/bg-fest.webp" alt=""><img data-karte="bg-familie" src="karten/bg-familie.webp" alt=""><img data-karte="tex-gruen" src="karten/tex-gruen.webp" alt=""><img data-karte="tex-bordeaux" src="karten/tex-bordeaux.webp" alt=""><img data-karte="tex-elfenbein" src="karten/tex-elfenbein.webp" alt=""><img data-karte="tex-navy" src="karten/tex-navy.webp" alt=""><img data-karte="tex-rosa" src="karten/tex-rosa.webp" alt=""><img data-karte="tex-salbei" src="karten/tex-salbei.webp" alt=""><img data-karte="schleife-navy" src="karten/schleife-navy.webp" alt=""><img data-karte="zweig-natal" src="karten/zweig-natal.webp" alt=""><img data-karte="zweig-blumen" src="karten/zweig-blumen.webp" alt=""></div>
 <audio id="musikGefuehl" src="musik/gefuehl.m4a" preload="auto"></audio>
 <audio id="musikFreude" src="musik/freude.m4a" preload="auto"></audio>
 
 <script src="kit/gsap-3.14.2.min.js"></script><script src="kit/ScrollTrigger-3.14.2.min.js"></script><script src="kit/lenis-1.3.15.min.js"></script><script src="kit/kit.js"></script>
-<script src="film.js"></script>
-<script>
-KIT.iniciar();
-const REDUZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const BEISPIEL = [...document.querySelectorAll("#beispielBilder img")];
-const MUSIK = {gefuehl: document.getElementById("musikGefuehl"), freude: document.getElementById("musikFreude")};
-const geladen = (imgs) => Promise.all(imgs.map((i) => i.complete && i.naturalWidth ? i : new Promise((r) => { i.onload = () => r(i); i.onerror = () => r(null); })));
-const fontsBereit = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 60px "Instrument Serif"'), document.fonts.load('italic 400 60px "Instrument Serif"'), document.fonts.load('600 20px Outfit')]).catch(() => {}) : Promise.resolve();
-
-/* ===== HERO: der Beispielfilm läuft im Handy ===== */
-(() => {
-  const cv = document.getElementById("heroFilm"), f = new Film(cv, {breite: 540, hoehe: 960});
-  let t0 = performance.now(), sichtbar = true, mitTon = false; const audio = MUSIK.freude;
-  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (!sichtbar && mitTon) { audio.pause(); } }).observe(cv);
-  Promise.all([geladen(BEISPIEL), fontsBereit]).then(([imgs]) => {
-    f.setze(imgs, {anlass: "geburtstag", titel: "Alles Gute zum 6. Geburtstag", name: "Lina", schluss: "Bleib genau so, wie du bist."});
-    if (REDUZ) { f.zeichne(f.dauer * .3); return; }
-    (function bild(now) { requestAnimationFrame(bild); if (!sichtbar) return;
-      let t = mitTon && !audio.paused ? audio.currentTime : ((now - t0) / 1000) % f.dauer;
-      if (mitTon && audio.ended) { mitTon = false; t0 = now; }
-      f.zeichne(Math.min(t, f.dauer - .01)); if (!cv.dataset.pronto) cv.dataset.pronto = "1"; })(t0);
-  });
-  document.getElementById("beispielTon").addEventListener("click", (e) => {
-    mitTon = !mitTon; e.currentTarget.textContent = mitTon ? "■ Ton aus" : "▶ Beispiel mit Ton";
-    if (mitTon) { audio.currentTime = 0; audio.play().catch(() => {}); cv.scrollIntoView({behavior: REDUZ ? "auto" : "smooth", block: "center"}); } else { audio.pause(); t0 = performance.now(); }
-  });
-})();
-
-/* ===== STUDIO: Anlass → Fotos → Worte → Bestellen, mit Live-Vorschau ===== */
-(() => {
-  const ANL = [["geburtstag", "Geburtstag", "img/bday.webp", "Alles Gute zum Geburtstag", "Bleib genau so, wie du bist."],
-    ["hochzeit", "Hochzeit", "img/tanz.webp", "Unsere Hochzeit", "Für immer ist erst der Anfang."],
-    ["jahrestag", "Jahrestag", "img/see.webp", "Ein Jahr mit dir", "Mit dir ist jeder Tag ein schöner Tag."],
-    ["eltern", "Für Mama & Papa", "img/oma.webp", "Danke für alles", "Wir sind so froh, dass es euch gibt."],
-    ["weihnachten", "Weihnachten", "img/berg.webp", "Unser Jahr", "Frohe Weihnachten, wir haben euch lieb."],
-    ["baby", "Baby", "img/baby.webp", "Willkommen auf der Welt", "Du hast unser Leben schöner gemacht."]];
-  const st = {anlass: "geburtstag", fotos: [], musik: "freude", schritt: 0};
-  const cv = document.getElementById("studioFilm"), film = new Film(cv, {breite: 720, hoehe: 1280});
-  const eName = document.getElementById("eName"), eTitel = document.getElementById("eTitel"), eSchluss = document.getElementById("eSchluss");
-  const box = document.getElementById("anlaesse");
-  ANL.forEach(([k, n, img]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", k === st.anlass ? "true" : "false");
-    b.innerHTML = `<img src="${img}" alt="" loading="lazy"><span>${n}</span>`; box.appendChild(b); });
-  function setzeAnlass(k, texteAuch) { st.anlass = k; box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"));
-    const a = ANL.find((x) => x[0] === k); if (texteAuch) { eTitel.value = a[3]; eSchluss.value = a[4]; }
-    setzeMusik(Film.ANLAESSE[k].musik); aktualisiere(); }
-  box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setzeAnlass(b.dataset.k, true); });
-  // Musik
-  const mw = document.getElementById("musikwahl");
-  function setzeMusik(m) { const war = laeuft; if (laeuft) stopp(); st.musik = m; mw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.musik === m ? "true" : "false")); if (war) start(); }
-  mw.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setzeMusik(b.dataset.musik); });
-  // Fotos
-  const raster = document.getElementById("raster"), zahl = document.getElementById("fotoZahl"), zuWorten = document.getElementById("zuWorten");
-  function zeigeFotos() {
-    raster.innerHTML = ""; st.fotos.forEach((img, i) => { const d = document.createElement("div"); d.className = "bild";
-      d.innerHTML = `<img src="${img.src}" alt="Foto ${i + 1}"><span class="nr">${i + 1}</span><div class="aktionen"><button type="button" data-a="links" aria-label="Foto ${i + 1} nach vorne">‹</button><button type="button" data-a="weg" aria-label="Foto ${i + 1} entfernen">×</button><button type="button" data-a="rechts" aria-label="Foto ${i + 1} nach hinten">›</button></div>`;
-      d.dataset.i = i; raster.appendChild(d); });
-    const n = st.fotos.length; zahl.textContent = n ? `${n} ${n === 1 ? "Foto" : "Fotos"}${n < 5 ? " · mindestens 5 für einen schönen Film" : n > 20 ? " · mehr als 20 macht den Film lang" : ""}` : "Noch keine Fotos";
-    zuWorten.disabled = n < 3; aktualisiere();
-  }
-  raster.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const i = +b.closest(".bild").dataset.i, F = st.fotos;
-    if (b.dataset.a === "weg") F.splice(i, 1); else if (b.dataset.a === "links" && i > 0) [F[i - 1], F[i]] = [F[i], F[i - 1]]; else if (b.dataset.a === "rechts" && i < F.length - 1) [F[i + 1], F[i]] = [F[i], F[i + 1]]; zeigeFotos(); });
-  function ladeDateien(list) {
-    const neu = [...list].filter((f) => f.type.startsWith("image/")).slice(0, 30 - st.fotos.length);
-    Promise.all(neu.map((f) => new Promise((r) => { const img = new Image(); img.onload = () => r(img); img.onerror = () => r(null); img.src = URL.createObjectURL(f); })))
-      .then((imgs) => { st.fotos.push(...imgs.filter(Boolean)); zeigeFotos(); });
-  }
-  document.getElementById("dateien").addEventListener("change", (e) => ladeDateien(e.target.files));
-  const ablage = document.getElementById("ablage");
-  ["dragenter", "dragover"].forEach((ev) => ablage.addEventListener(ev, (e) => { e.preventDefault(); ablage.classList.add("drueber"); }));
-  ["dragleave", "drop"].forEach((ev) => ablage.addEventListener(ev, (e) => { e.preventDefault(); ablage.classList.remove("drueber"); }));
-  ablage.addEventListener("drop", (e) => ladeDateien(e.dataTransfer.files));
-  document.getElementById("beispielFotos").addEventListener("click", () => geladen(BEISPIEL).then((imgs) => { st.fotos = imgs.filter(Boolean).slice(); zeigeFotos(); }));
-  [eName, eTitel, eSchluss].forEach((i) => i.addEventListener("input", aktualisiere));
-  // Schritte
-  const knoepfe = [...document.querySelectorAll(".schrittliste button")];
-  function geh(n) { if (n >= 2 && st.fotos.length < 3) n = 1; st.schritt = n; for (let i = 0; i < 4; i++) document.getElementById("schritt" + i).hidden = i !== n;
-    knoepfe.forEach((b, i) => { b.toggleAttribute("aria-current", i === n); if (i === n) b.setAttribute("aria-current", "step"); b.classList.toggle("fertig", i < n); });
-    if (n === 2 && !eName.value) eName.focus(); }
-  knoepfe.forEach((b) => b.addEventListener("click", () => geh(+b.dataset.schritt)));
-  document.querySelectorAll("[data-geh]").forEach((b) => b.addEventListener("click", () => geh(+b.dataset.geh)));
-  // Vorschau abspielen
-  const spielen = document.getElementById("spielen"), fill = document.getElementById("spurFill"), zeit = document.getElementById("zeit"), spur = document.getElementById("spur");
-  let laeuft = false, pos = 0, tLetzt = 0;
-  const audio = () => MUSIK[st.musik];
-  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  function aktualisiere() { film.setze(st.fotos.length ? st.fotos : [], {anlass: st.anlass, titel: eTitel.value, name: eName.value || "Dein Name", schluss: eSchluss.value}); if (!laeuft) { pos = Math.min(pos, film.dauer); film.zeichne(st.fotos.length ? Math.max(pos, 1.6) : 0); zeigeZeit(); } }
-  function zeigeZeit() { fill.style.width = (pos / film.dauer * 100) + "%"; zeit.textContent = `${fmt(pos)} / ${fmt(film.dauer)}`; }
-  function start() { if (!st.fotos.length) { geh(1); return; } laeuft = true; spielen.textContent = "❚❚"; spielen.setAttribute("aria-label", "Vorschau pausieren"); const a = audio(); if (pos >= film.dauer - .1) pos = 0; a.currentTime = pos % (a.duration || 40); a.play().catch(() => {}); tLetzt = performance.now(); }
-  function stopp() { laeuft = false; spielen.textContent = "▶"; spielen.setAttribute("aria-label", "Vorschau abspielen"); Object.values(MUSIK).forEach((a) => a.pause()); }
-  spielen.addEventListener("click", () => laeuft ? stopp() : start());
-  spur.addEventListener("click", (e) => { const r = spur.getBoundingClientRect(); pos = (e.clientX - r.left) / r.width * film.dauer; if (laeuft) { audio().currentTime = pos % (audio().duration || 40); } film.zeichne(pos); zeigeZeit(); });
-  (function bild(now) { requestAnimationFrame(bild); if (!laeuft) return; pos += (now - tLetzt) / 1000; tLetzt = now; if (pos >= film.dauer) { pos = film.dauer; stopp(); } film.zeichne(pos); zeigeZeit(); })(performance.now());
-  // Vorschau als Video speichern (Echtzeit-Aufnahme, mit Schriftzug)
-  const herunter = document.getElementById("herunterladen"), info = document.getElementById("aufnahmeText");
-  herunter.addEventListener("click", async () => {
-    if (!st.fotos.length) { geh(1); return; } if (!window.MediaRecorder || !cv.captureStream) { info.textContent = "Dein Browser kann das Video nicht speichern. Probier es mit Chrome oder Safari."; return; }
-    stopp(); herunter.disabled = true;
-    const stream = cv.captureStream(30), a = audio();
-    try { // eine Tonquelle pro Musik, wiederverwendbar (createMediaElementSource geht nur einmal pro Element)
-      window._mlCtx = window._mlCtx || new (window.AudioContext || window.webkitAudioContext)(); const ctx = window._mlCtx; await ctx.resume();
-      a._ziel = a._ziel || (() => { const q = ctx.createMediaElementSource(a), z = ctx.createMediaStreamDestination(); q.connect(z); q.connect(ctx.destination); return z; })();
-      a._ziel.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr)); } catch (e) {}
-    const typ = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find((t) => MediaRecorder.isTypeSupported(t)) || "";
-    const rec = new MediaRecorder(stream, typ ? {mimeType: typ, videoBitsPerSecond: 5e6} : {}), teile = [];
-    rec.ondataavailable = (e) => e.data.size && teile.push(e.data);
-    rec.onstop = () => { const blob = new Blob(teile, {type: rec.mimeType || "video/webm"}), url = URL.createObjectURL(blob), l = document.createElement("a");
-      l.href = url; l.download = "momentli-vorschau." + ((rec.mimeType || "").includes("mp4") ? "mp4" : "webm"); document.body.appendChild(l); l.click(); l.remove();
-      info.textContent = "Gespeichert. Der Premium-Film kommt ohne Schriftzug und in Full HD."; herunter.disabled = false; };
-    info.textContent = "Wird aufgenommen, das dauert so lang wie der Film…";
-    pos = 0; start(); rec.start(250);
-    const warte = () => laeuft ? setTimeout(warte, 200) : rec.stop(); setTimeout(warte, 400);
-  });
-  // Bestellen (noch ohne Bezahlung)
-  document.getElementById("bestellen").addEventListener("click", () => {
-    const s = document.getElementById("status"), mail = document.getElementById("eMail").value.trim(), paket = document.querySelector("input[name=paket]:checked").value; s.hidden = false;
-    if (paket === "vorschau") { s.textContent = "Super! Speichere deine Vorschau rechts unter dem Handy, sie ist gratis."; return; }
-    if (!/^\S+@\S+\.\S+$/.test(mail)) { s.textContent = "Bitte gib deine E-Mail-Adresse ein, damit wir dir den Film schicken können."; return; }
-    s.textContent = "Danke! Momentli startet in Kürze: Die Bezahlung ist noch nicht eingerichtet, es wurde nichts bestellt und nichts gesendet.";
-  });
-  // Start: Geburtstag mit Beispieltexten, Vorschau mit den Beispielfotos
-  Promise.all([geladen(BEISPIEL), fontsBereit]).then(([imgs]) => { setzeAnlass("geburtstag", true); eName.value = ""; film.setze(imgs.filter(Boolean), {anlass: "geburtstag", titel: eTitel.value, name: "Lina", schluss: eSchluss.value}); film.zeichne(1.6); cv.dataset.pronto = "1"; });
-})();
-</script>
+<script src="texte.js"></script><script src="karte.js"></script><script src="app.js"></script>
 </body>
 </html>
