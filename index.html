@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Momentli · A card that opens into a film</title>
-<meta name="description" content="Upload your photos, choose who it's for and the language. Momentli turns them into a short film with music, captions and a warm AI voice. Birthdays, anniversaries, weddings, Christmas. Free preview.">
+<meta name="description" content="Send your photos and tell us who they are for. Our studio turns them into a card that opens into a short film, with music and words in their language. Birthdays, anniversaries, weddings, Christmas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Momentli · A card that opens into a film">
+<meta property="og:description" content="Send your photos and tell us who they are for. Our studio makes the film and sends it by WhatsApp or e-mail.">
+<meta property="og:url" content="https://pablosmithh.github.io/momentli/">
+<meta property="og:image" content="https://pablosmithh.github.io/momentli/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,nofollow">
 <meta name="kinora-nivel" content="vitrine">
 <meta name="theme-color" content="#120c0b">
@@ -61,13 +68,13 @@
         <button type="button" data-schritt="0" aria-current="step"><b>1</b><span data-t="t1"></span></button>
         <button type="button" data-schritt="1"><b>2</b><span data-t="t2"></span></button>
         <button type="button" data-schritt="2"><b>3</b><span data-t="t3"></span></button>
-        <button type="button" data-schritt="3"><b>4</b><span data-t="t4"></span></button>
       </nav>
       <div class="feld" id="schritt0">
         <h3 data-t="f0h"></h3><p class="hilfe" data-t="f0p"></p>
         <div class="gruppe"><span data-t="wer"></span><div class="chips" id="studioWer" role="group"></div></div>
         <div class="gruppe"><span data-t="anlass"></span><div class="chips" id="studioAnlass" role="group"></div></div>
-        <div class="gruppe"><span data-t="design"></span><div class="chips designchips" id="studioDesign" role="group"></div></div>
+        <label class="f"><span data-t="an"></span><input id="eName" maxlength="40" autocomplete="off"></label>
+        <div class="gruppe"><span data-t="filmSprache"></span><div class="chips" id="filmSprache" role="group"><button type="button" data-fl="en">English</button><button type="button" data-fl="pt">Português</button><button type="button" data-fl="es">Español</button><button type="button" data-fl="de">Deutsch</button></div></div>
         <div class="weiter"><span></span><button class="bt" type="button" data-geh="1" data-t="weiter1"></button></div>
       </div>
       <div class="feld" id="schritt1" hidden>
@@ -75,34 +82,33 @@
         <label class="ablage" id="ablage"><input type="file" id="dateien" accept="image/*" multiple><b data-t="drop"></b><span data-t="dropS"></span></label>
         <div class="raster" id="raster"></div>
         <div class="zeile-bt"><span id="fotoZahl"></span></div>
-        <div class="weiter"><button class="bt leer" type="button" data-geh="0" data-t="zurueck"></button><button class="bt" type="button" data-geh="2" id="zuWorten" data-t="weiter2" disabled></button></div>
+        <div class="weiter"><button class="bt leer" type="button" data-geh="0" data-t="zurueck"></button><button class="bt" type="button" data-geh="2" id="zuVersand" data-t="weiter2" disabled></button></div>
       </div>
       <div class="feld" id="schritt2" hidden>
         <h3 data-t="f2h"></h3><p class="hilfe" data-t="f2p"></p>
-        <div class="gruppe"><span data-t="filmSprache"></span><div class="chips" id="filmSprache" role="group"><button type="button" data-fl="en">English</button><button type="button" data-fl="pt">Português</button><button type="button" data-fl="es">Español</button><button type="button" data-fl="de">Deutsch</button></div></div>
-        <div class="gruppe"><span data-t="stimme"></span><div class="chips" id="stimmeWahl" role="group"><button type="button" data-st="w" data-t="sw"></button><button type="button" data-st="m" data-t="sm"></button><button type="button" data-st="0" data-t="sk"></button></div></div>
-        <div class="zwei"><label class="f"><span data-t="an"></span><input id="eName" maxlength="40" placeholder="Luca"></label><label class="f"><span data-t="von"></span><input id="eVon" maxlength="40" placeholder="Anna"></label></div>
-        <label class="f"><span data-t="text"></span><textarea class="zeilen" id="eText" rows="4"></textarea></label>
-        <button class="klein-bt" type="button" id="neuText" data-t="neuText"></button>
-        <div class="gruppe" style="margin-top:12px"><span data-t="musik"></span><div class="musikwahl" id="musikwahl"><button type="button" data-musik="gefuehl" aria-pressed="true"><span data-t="m1"></span><small data-t="m1s"></small></button><button type="button" data-musik="freude" aria-pressed="false"><span data-t="m2"></span><small data-t="m2s"></small></button></div></div>
-        <div class="weiter"><button class="bt leer" type="button" data-geh="1" data-t="zurueck"></button><button class="bt" type="button" data-geh="3" data-t="weiter3"></button></div>
+        <label class="f"><span data-t="kontakt"></span><input id="eKontakt" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <p class="hinweis" data-t="kontaktS"></p>
+        <div class="zusammen"><b data-t="zus"></b><dl id="zusammen"></dl></div>
+        <div class="weiter"><button class="bt leer" type="button" data-geh="1" data-t="zurueck"></button><button class="bt" type="button" id="bestellen" data-t="bestellen"></button></div>
       </div>
-      <div class="feld bestellen" id="schritt3" hidden>
-        <h3 data-t="f3h"></h3><p class="hilfe" data-t="f3p"></p>
-        <div class="paket">
-          <label><input type="radio" name="paket" value="vorschau"><div><b data-t="pv"></b><ul><li data-t="pv1"></li><li data-t="pv2"></li></ul></div><span class="preis" data-t="gratis"></span></label>
-          <label><input type="radio" name="paket" value="premium" checked><div><b data-t="pr"></b><ul><li data-t="pr1"></li><li data-t="pr2"></li><li data-t="pr3"></li><li data-t="pr4"></li></ul></div><span class="preis" data-t="preis"></span></label>
-        </div>
-        <label class="f" style="margin-top:18px"><span data-t="mail"></span><input id="eMail" type="email" autocomplete="email" placeholder="you@example.com"></label>
-        <div class="weiter"><button class="bt leer" type="button" data-geh="2" data-t="zurueck"></button><button class="bt" type="button" id="bestellen" data-t="bestellen"></button></div>
-        <p class="status" id="status" hidden></p>
-      </div>
+      <p class="status" id="status" role="status" hidden></p>
     </div>
-    <div class="vorschau-seite">
-      <div class="telefon" id="studioTelefon"><div class="glas"><div class="insel"></div><div class="welle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><canvas id="studioFilm"></canvas></div></div>
-      <div class="leiste"><button type="button" id="spielen" aria-label="Play">▶</button><div class="spur" id="spur"><i id="spurFill"></i></div><output id="zeit">0:00</output></div>
-      <p class="stimm-hinweis" data-t="vorschauStimme"></p>
-      <p class="herunter"><span data-t="fertig"></span> <button type="button" id="herunterladen" data-t="speichern"></button><br><span id="aufnahmeText"></span></p>
+    <div class="umschlag-seite" id="umschlagSeite" aria-hidden="true">
+      <div class="u-schweben">
+        <div class="umschlag" id="umschlag" data-anlass="jahrestag">
+          <div class="u-boden"></div>
+          <div class="u-rueck"></div>
+          <div class="u-klappe"><i class="aussen"></i><i class="innen"><i class="futter"></i></i></div>
+          <div class="u-inhalt">
+            <figure class="u-foto f1"><img alt=""></figure><figure class="u-foto f2"><img alt=""></figure><figure class="u-foto f3"><img alt=""></figure>
+            <div class="u-karte"><small id="uFuer"></small><b id="uName"></b><span id="uGruss"></span></div>
+          </div>
+          <div class="u-tasche-w"><i class="links"></i><i class="rechts"></i></div>
+          <div class="u-unten-w"><i></i></div>
+          <div class="u-siegel"><img src="umschlag/selo.webp" alt="" width="400" height="400"><b id="uInitiale"></b></div>
+        </div>
+      </div>
+      <p class="u-text" id="uText"></p>
     </div>
   </div>
 </section>
@@ -113,6 +119,7 @@
       <p class="klein" data-t="prKicker"></p>
       <h2 id="pr-t" data-th="prH"></h2>
       <ul data-entra="filhos">
+        <li><i>✉</i><div><b data-t="pa0"></b><span data-t="pa0s"></span></div></li>
         <li><i>🎙</i><div><b data-t="pa1"></b><span data-t="pa1s"></span></div></li>
         <li><i>✦</i><div><b data-t="pa2"></b><span data-t="pa2s"></span></div></li>
         <li><i>✂</i><div><b data-t="pa3"></b><span data-t="pa3s"></span></div></li>
@@ -123,9 +130,8 @@
 
 <section class="preise" id="preise" aria-labelledby="pe-t">
   <div class="kopfzeile"><p class="klein" data-t="preisKicker"></p><h2 id="pe-t" data-th="preisH"></h2></div>
-  <div class="karten">
-    <div class="karte"><b data-t="pv"></b><p class="betrag" data-t="gratis"></p><ul><li data-t="k1"></li><li data-t="k2"></li><li data-t="k3"></li></ul><a class="bt leer" href="#studio" data-t="k4"></a></div>
-    <div class="karte gold"><span class="band" data-t="beliebt"></span><b data-t="pr"></b><p class="betrag"><span data-t="preis"></span> <small data-t="einmal"></small></p><ul><li data-t="g1"></li><li data-t="g2"></li><li data-t="g3"></li><li data-t="g4"></li></ul><a class="bt" href="#studio" data-t="g5"></a></div>
+  <div class="karten solo">
+    <div class="karte gold"><b data-t="pr"></b><p class="betrag"><span data-t="preis"></span> <small data-t="einmal"></small></p><ul><li data-t="pa0"></li><li data-t="g1"></li><li data-t="g2"></li><li data-t="g3"></li><li data-t="g4"></li></ul><a class="bt" href="#studio" data-t="g5"></a></div>
   </div>
   <p class="garantie" data-th="garantie"></p>
 </section>
@@ -152,11 +158,7 @@
 </section>
 </main>
 
-<div hidden id="karten"><img data-karte="bg-natal" src="karten/bg-natal.webp" alt=""><img data-karte="bg-hochzeit" src="karten/bg-hochzeit.webp" alt=""><img data-karte="bg-liebe" src="karten/bg-liebe.webp" alt=""><img data-karte="bg-fest" src="karten/bg-fest.webp" alt=""><img data-karte="bg-familie" src="karten/bg-familie.webp" alt=""><img data-karte="tex-gruen" src="karten/tex-gruen.webp" alt=""><img data-karte="tex-bordeaux" src="karten/tex-bordeaux.webp" alt=""><img data-karte="tex-elfenbein" src="karten/tex-elfenbein.webp" alt=""><img data-karte="tex-navy" src="karten/tex-navy.webp" alt=""><img data-karte="tex-rosa" src="karten/tex-rosa.webp" alt=""><img data-karte="tex-salbei" src="karten/tex-salbei.webp" alt=""><img data-karte="schleife-navy" src="karten/schleife-navy.webp" alt=""><img data-karte="zweig-natal" src="karten/zweig-natal.webp" alt=""><img data-karte="zweig-blumen" src="karten/zweig-blumen.webp" alt=""></div>
-<audio id="musikGefuehl" src="musik/gefuehl.m4a" preload="auto"></audio>
-<audio id="musikFreude" src="musik/freude.m4a" preload="auto"></audio>
-
 <script src="kit/gsap-3.14.2.min.js"></script><script src="kit/ScrollTrigger-3.14.2.min.js"></script><script src="kit/lenis-1.3.15.min.js"></script><script src="kit/kit.js"></script>
-<script src="texte.js"></script><script src="karte.js"></script><script src="app.js"></script>
+<script src="texte.js"></script><script src="app.js"></script>
 </body>
 </html>
